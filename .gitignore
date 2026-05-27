@@ -1,0 +1,18 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# Terraform
+.terraform/
+*.tfstate
+
+# Secrets
+*.pem
+*.key
+*.crt
+
+# Logs
+*.log
