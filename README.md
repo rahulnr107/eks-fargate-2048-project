@@ -41,7 +41,7 @@ Pods running on AWS Fargate
 # Step 1 - Create EKS Cluster
 
 ```
-eksctl create cluster --name demo-cluster --region us-east-1 --fargate
+eksctl create cluster --name rah-eks-cluster --region us-east-1 --fargate
 ```
 
 ---
@@ -50,7 +50,7 @@ eksctl create cluster --name demo-cluster --region us-east-1 --fargate
 
 ```
 eksctl create fargateprofile \
-    --cluster demo-cluster \
+    --cluster rah-eks-cluster \
     --region us-east-1 \
     --name alb-sample-app \
     --namespace game-2048
@@ -76,7 +76,7 @@ This deploys:
 # Step 4 - Configure OIDC Provider
 
 ```
-export cluster_name=demo-cluster
+export cluster_name=rah-eks-cluster
 
 oidc_id=$(aws eks describe-cluster \
 --name $cluster_name \
@@ -114,11 +114,11 @@ This creates an IAM policy in AWS.
 
 ```
 eksctl create iamserviceaccount \
-  --cluster=demo-cluster \
+  --cluster=rah-eks-cluster \
   --namespace=kube-system \
   --name=aws-load-balancer-controller \
   --role-name AmazonEKSLoadBalancerControllerRole \
-  --attach-policy-arn=arn:aws:iam::<ACCOUNT-ID>:policy/AWSLoadBalancerControllerIAMPolicy \
+  --attach-policy-arn=arn:aws:iam::<YOUR-AWS-ACCOUNT-ID>:policy/AWSLoadBalancerControllerIAMPolicy \
   --approve
 ```
 
@@ -142,7 +142,7 @@ helm repo update eks
 ```
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
   -n kube-system \
-  --set clusterName=demo-cluster \
+  --set clusterName=rah-eks-cluster \
   --set serviceAccount.create=false \
   --set serviceAccount.name=aws-load-balancer-controller \
   --set region=us-east-1 \

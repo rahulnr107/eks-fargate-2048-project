@@ -18,7 +18,7 @@ Create IAM Role
 
 ```
 eksctl create iamserviceaccount \
-  --cluster=<your-cluster-name> \
+  --cluster=rah-eks-cluster \
   --namespace=kube-system \
   --name=aws-load-balancer-controller \
   --role-name AmazonEKSLoadBalancerControllerRole \
@@ -44,10 +44,10 @@ Install
 
 ```
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller -n kube-system \
-  --set clusterName=<your-cluster-name> \
+  --set clusterName=rah-eks-cluster \
   --set serviceAccount.create=false \
   --set serviceAccount.name=aws-load-balancer-controller \
-  --set region=<your-region> \
+  --set region=us-east-1 \
   --set vpcId=<your-vpc-id>
 ```
 
